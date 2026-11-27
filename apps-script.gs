@@ -23,13 +23,14 @@ function doGet(e) {
   const counts = {};
   let total = 0;
   rows.forEach(function (r) {
-    if (r[0] instanceof Date && r[0].getTime() >= since && r[1]) {
+    const t = new Date(r[0]).getTime(); // funguje pro datum i text s datem
+    if (!isNaN(t) && t >= since && r[1]) {
       counts[r[1]] = (counts[r[1]] || 0) + 1;
       total++;
     }
   });
 
   return ContentService
-    .createTextOutput(JSON.stringify({ counts: counts, total: total }))
+    .createTextOutput(JSON.stringify({ counts: counts, total: total, rows: rows.length }))
     .setMimeType(ContentService.MimeType.JSON);
 }
