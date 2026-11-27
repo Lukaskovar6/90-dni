@@ -479,12 +479,7 @@ function confetti(){
 /* ================= SDÍLENÉ VÝSLEDKY ================= */
 async function sendResult(id){
   if(!RESULTS_URL) return;
-  const today = new Date().toISOString().slice(0,10);
-  if(store("90dni-odeslano")===today) return;       // každý hráč se počítá jen jednou za den (první hra)
-  try{
-    await fetch(`${RESULTS_URL}?action=add&end=${id}&firm=${F().id}`);
-    store("90dni-odeslano", today);
-  }catch(e){}
+  try{ await fetch(`${RESULTS_URL}?action=add&end=${id}&firm=${F().id}`); }catch(e){}
 }
 async function getStats(){
   if(!RESULTS_URL) return null;
