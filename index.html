@@ -549,7 +549,7 @@ async function fillStats(mine){
 let statsTimer = null;
 function classScreen(){
   render(`<div class="card stack"><h2>📊 Výsledky třídy</h2>
-    <p class="small muted" style="margin:0">Hry za posledních 12 hodin · obnovuje se samo každých 15 s</p>
+    <p class="small muted" style="margin:0">Všechny dohrané hry · obnovuje se samo každých 15 s</p>
     <div id="stats" class="stack"><p class="muted small">Načítám…</p></div>
     <button class="btn primary" onclick="clearInterval(statsTimer);intro()">Zpět</button></div>`);
   fillStats(null);
